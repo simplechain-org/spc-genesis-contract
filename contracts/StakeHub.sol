@@ -677,8 +677,8 @@ contract StakeHub is SystemV2, Initializable, Protectable {
         address operatorAddress = consensusToOperator[consensusAddress];
         Validator memory valInfo = _validators[operatorAddress];
         if (valInfo.creditContract == address(0) || valInfo.jailed) {
-            SYSTEM_REWARD_ADDR.call{ value: msg.value }("");
-            emit RewardDistributeFailed(operatorAddress, "INVALID_VALIDATOR");
+            (bool success,) = SYSTEM_REWARD_ADDR.call{ value: msg.value }("");
+            emit RewardDistributeFailed(operatorAddress, success ? bytes("INVALID_VALIDATOR") : bytes("SYSTEM_REWARD_FORWARD_FAILED"));
             return;
         }
 

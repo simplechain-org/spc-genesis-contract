@@ -43,7 +43,7 @@ contract GovToken is
 
     /*----------------- external functions -----------------*/
     /**
-     * @dev Sync the account's govBNB amount to the actual BNB value of the StakingCredit he holds
+     * @dev Sync the account's govSRW amount to the actual SRW value of the StakingCredit he holds
      * @param stakeCredit the stakeCredit Token contract
      * @param account the account to sync gov tokens to
      */
@@ -52,7 +52,7 @@ contract GovToken is
     }
 
     /**
-     * @dev Batch sync the account's govBNB amount to the actual BNB value of the StakingCredit he holds
+     * @dev Batch sync the account's govSRW amount to the actual SRW value of the StakingCredit he holds
      * @param stakeCredits the stakeCredit Token contracts
      * @param account the account to sync gov tokens to
      */
@@ -64,7 +64,7 @@ contract GovToken is
     }
 
     /**
-     * @dev delegate govBNB votes to delegatee
+     * @dev delegate govSRW votes to delegatee
      * @param delegator the delegator
      * @param delegatee the delegatee
      */
